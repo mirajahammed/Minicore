@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiniCore - 8-bit CPU Simulator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <header class="header">
+        <h1>MiniCore</h1>
+        <p>8-bit CPU Simulator</p>
+    </header>
+
+    <!-- Welcome Banner -->
+<div class="welcome-banner">
+    <h2>Welcome to MiniCore CPU Simulator</h2>
+    <p>Explore the World of 8-bit Virtual Processing</p>
+</div>
+
+    <main class="dashboard">
+
+        <!-- Program Editor -->
+        <section class="panel editor-panel">
+
+            <h2>Program Editor</h2>
+
+           <textarea id="programInput">
+LOAD R0, 25
+LOAD R1, 10
+MOV R2, R0
+ADD R2, R1
+HLT
+</textarea>
+
+            <div class="controls">
+
+                <button id="runBtn">Run</button>
+
+                <button id="pauseBtn">Pause</button>
+
+                <button id="stepBtn">Step</button>
+
+                <button id="resetBtn">Reset</button>
+
+            </div>
+
+            <div class="speed-control">
+
+                <label for="speedSelect">Execution Speed:</label>
+
+                <select id="speedSelect">
+                    <option value="1000">Slow</option>
+                    <option value="500" selected>Normal</option>
+                    <option value="250">Fast</option>
+                    <option value="100">Very Fast</option>
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- CPU Registers -->
+        <section class="panel">
+
+            <h2>CPU Registers</h2>
+
+            <div class="register-grid">
+
+                <div class="register">
+                    <span>R0</span>
+                    <strong id="R0">00</strong>
+                </div>
+
+                <div class="register">
+                    <span>R1</span>
+                    <strong id="R1">00</strong>
+                </div>
+
+                <div class="register">
+                    <span>R2</span>
+                    <strong id="R2">00</strong>
+                </div>
+
+                <div class="register">
+                    <span>R3</span>
+                    <strong id="R3">00</strong>
+                </div>
+
+                <div class="register">
+                    <span>PC</span>
+                    <strong id="PC">00</strong>
+                </div>
+
+                <div class="register">
+                    <span>IR</span>
+                    <strong id="IR">0000</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALU and Flags -->
+        <section class="panel">
+
+            <h2>ALU Status</h2>
+
+            <div class="alu-info">
+
+                <p>Last Result: <strong id="aluResult">0</strong></p>
+
+                <p>Operation: <strong id="aluOperation">None</strong></p>
+
+            </div>
+
+            <h3>CPU Flags</h3>
+
+            <div class="flags">
+
+                <div class="flag">
+                    <span>Z (Zero)</span>
+                    <strong id="flagZ">0</strong>
+                </div>
+
+                <div class="flag">
+                    <span>C (Carry)</span>
+                    <strong id="flagC">0</strong>
+                </div>
+
+                <div class="flag">
+                    <span>N (Negative)</span>
+                    <strong id="flagN">0</strong>
+                </div>
+
+                <div class="flag">
+                    <span>V (Overflow)</span>
+                    <strong id="flagV">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Memory Viewer -->
+        <section class="panel">
+
+            <h2>Memory Viewer</h2>
+
+            <h3>Program Memory</h3>
+
+            <div id="programMemory">
+                Program memory will appear here.
+            </div>
+
+            <h3>Data Memory</h3>
+
+            <div id="dataMemory">
+                Data memory will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- Execution Information -->
+        <section class="panel">
+
+            <h2>Execution Information</h2>
+
+            <p>Execution Status:
+                <strong id="executionStatus">Ready</strong>
+            </p>
+
+            <p>Current Instruction:
+                <strong id="currentInstruction">None</strong>
+            </p>
+
+            <p>Cycle Count:
+                <strong id="cycleCount">0</strong>
+            </p>
+
+            <p id="message">System Ready.</p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/instruction.js"></script>
+    <script src="js/registers.js"></script>
+    <script src="js/alu.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/assembler.js"></script>
+    <script src="js/controlUnit.js"></script>
+    <script src="js/cpu.js"></script>
+    <script src="js/executionEngine.js"></script>
+    <script src="js/ui.js"></script>
+
+</body>
+
+</html>
